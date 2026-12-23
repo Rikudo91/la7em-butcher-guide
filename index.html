@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لحّام · La7em — دليل الجزار الفرنسي للحوم اللبنانية</title>
+  <meta name="description" content="Visual Lebanese, French & English beef butcher guide for Android phone and iPad: interactive cow anatomy map, butcher counter photos, French order cards, and Lebanese dishes." />
+  <meta name="theme-color" content="#7A1C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="La7em لحّام" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">لحم</div>
+        <div class="brand-text">
+          <h1 class="brand-title" id="brand-title">لحّام · La7em</h1>
+          <div class="brand-sub" id="brand-sub">دليل الجزار الفرنسي للحوم اللبنانية</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" id="btn-lang-ar">عربي</button>
+          <button type="button" class="lang-btn" id="btn-lang-en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Android Single-Column / iPad Split-View -->
+  <main class="app-shell">
+    <!-- LEFT / MASTER PANE -->
+    <div class="master-pane">
+      <!-- 3-Way Section Switcher: Beef & Veal | Lamb | Lebanese Offal & Mezze -->
+      <div class="animal-switcher" id="animal-switcher" role="tablist" aria-label="Meat category"></div>
+
+      <!-- Search Bar (Arabic, Franco-Lebanese, French, English, or Dish Name) -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="search-input" class="search-input" autocomplete="off" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+
+      <!-- Desktop / iPad Mode Toggle -->
+      <div class="mode-tabs-desktop" role="tablist">
+        <button type="button" class="mode-tab-btn is-active" id="desktop-tab-cuts" role="tab">تصفح القطع والخريطة</button>
+        <button type="button" class="mode-tab-btn" id="desktop-tab-dishes" role="tab">اختر حسب الطبخة اللبنانية</button>
+      </div>
+
+      <!-- Interactive Cow Anatomy Diagram -->
+      <section class="cow-card" id="cow-section">
+        <div class="cow-card-head">
+          <div class="cow-card-title" id="cow-card-title">خريطة العجل التفاعلية</div>
+          <div id="cow-zone-pill-wrap"></div>
+        </div>
+        <div class="cow-diagram-wrap" id="cow-svg-host"></div>
+        <div class="cow-hint" id="cow-hint">اضغط على أي جزء من العجل لتصفية القطع اللبنانية المناسبة له</div>
+      </section>
+
+      <!-- Cooking Method Filter Pills -->
+      <div class="filter-strip" id="filter-strip" role="group" aria-label="Cooking methods"></div>
+
+      <!-- Dish Finder Shortcuts -->
+      <section id="dishes-finder-section" style="display:none;flex-direction:column;gap:10px;">
+        <div style="font-size:13px;font-weight:700;color:var(--ink-secondary);" id="dish-finder-hint"></div>
+        <div class="dishes-grid" id="dishes-finder-grid"></div>
+      </section>
+
+      <!-- Cuts Gallery -->
+      <section id="cuts-list-section" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="section-meta">
+          <span id="cuts-count" style="font-weight:800;color:var(--ink-secondary);">23 قطعة</span>
+          <span style="font-size:11.5px;">🇱🇧 · 🇫🇷 · 🇮🇹 · 🇬🇧</span>
+        </div>
+        <div class="cuts-grid" id="cuts-grid"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT / DETAIL PANE (Full-Screen Sheet on Android Phone, Sticky Split-View on iPad) -->
+    <aside class="detail-pane" id="detail-pane" aria-label="Meat Cut Details">
+      <div class="detail-mobile-bar">
+        <button type="button" class="back-btn" id="detail-back-btn">
+          <span aria-hidden="true">←</span>
+          <span id="detail-back-lbl">رجوع</span>
+        </button>
+        <div id="detail-mobile-title" style="font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%;"></div>
+      </div>
+      <div class="detail-inner" id="detail-content"></div>
+    </aside>
+  </main>
+
+  <!-- Android / Mobile Bottom Tab Navigation -->
+  <nav class="mobile-tabbar" aria-label="Primary Navigation">
+    <button type="button" class="tab-btn is-active" data-tab="cow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-3 2.5-5 6-5h5c3 0 5 2 5 5v4h-2v-2H6v2H4v-4Z"/><path d="M4 11 2 9m18 2 2-2"/><circle cx="7.5" cy="11" r="1"/></svg>
+      <span id="mob-lbl-cow">خريطة العجل</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="cuts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span id="mob-lbl-cuts">كل القطع</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="dishes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M12 5v2"/><path d="M8 6.5 9 8"/><path d="M16 6.5 15 8"/><path d="M4 19h16"/></svg>
+      <span id="mob-lbl-dishes">حسب الطبخة</span>
+    </button>
+  </nav>
+
+  <!-- Full-Screen "Show to the French Butcher" Counter Display -->
+  <div class="butcher-modal" id="butcher-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cut-name">
+    <div class="butcher-modal-top">
+      <span id="modal-title-lbl" style="font-size:13px;font-weight:800;color:#E5D1B3;">بطاقة للجزار · Pour le boucher</span>
+      <button type="button" class="butcher-modal-close" id="close-butcher-modal">إغلاق ✕</button>
+    </div>
+    <div class="butcher-modal-body">
+      <img id="modal-photo" class="butcher-modal-photo" alt="Cut visual reference for butcher" />
+      <h2 id="modal-cut-name" class="butcher-modal-cut"></h2>
+      <p id="modal-phrase" class="butcher-modal-phrase"></p>
+      <div id="modal-sub" class="butcher-modal-sub"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./cow-svg.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

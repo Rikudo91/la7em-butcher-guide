@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3A24"/>
+      <stop offset="50%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#3B2314"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E1C7A4"/>
+      <stop offset="55%" stop-color="#D0B188"/>
+      <stop offset="100%" stop-color="#BD9A6E"/>
+    </linearGradient>
+    <linearGradient id="beefRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#B12A32"/>
+      <stop offset="55%" stop-color="#8C1C23"/>
+      <stop offset="100%" stop-color="#6A1318"/>
+    </linearGradient>
+    <linearGradient id="lambRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#C44149"/>
+      <stop offset="55%" stop-color="#9E2A32"/>
+      <stop offset="100%" stop-color="#791D23"/>
+    </linearGradient>
+    <linearGradient id="organDark" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#7D1A22"/>
+      <stop offset="55%" stop-color="#5B1017"/>
+      <stop offset="100%" stop-color="#3F0A10"/>
+    </linearGradient>
+    <linearGradient id="fatCream" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FBF3E8"/>
+      <stop offset="60%" stop-color="#EFE0CC"/>
+      <stop offset="100%" stop-color="#DFC8AC"/>
+    </linearGradient>
+    <linearGradient id="boneIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3EA"/>
+      <stop offset="60%" stop-color="#EBDCCB"/>
+      <stop offset="100%" stop-color="#D6C0AA"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1E0E06" flood-opacity="0.45"/>
+    </filter>
+    
+  </defs>
+  <rect width="800" height="600" fill="url(#wood)"/>
+  <g stroke="#2F1B0E" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="88" x2="800" y2="78"/><line x1="0" y1="205" x2="800" y2="195"/>
+    <line x1="0" y1="330" x2="800" y2="322"/><line x1="0" y1="455" x2="800" y2="446"/>
+  </g>
+  <polygon points="74,110 684,60 754,458 122,534" fill="#2A170C" opacity="0.36" transform="translate(6,10)"/>
+  <polygon points="74,110 684,60 754,458 122,534" fill="url(#paper)"/>
+  <path d="M168,124 L410,275 L702,202 M230,486 L450,322 L704,414" stroke="#A68256" stroke-width="2" fill="none" opacity="0.32"/>
+  <g filter="url(#drop)">
+    
+    <!-- T-Bone Steak: Striploin left + Tenderloin right separated by white T bone -->
+    <path d="M180,224 C172,174 236,134 344,142 C416,148 456,168 480,192 C520,174 584,186 616,232 C644,274 622,340 564,376 C508,412 454,424 416,456 C380,484 316,472 272,424 C216,364 186,284 180,224 Z" fill="#5E1217" transform="translate(0,22)"/>
+    <path d="M180,224 C172,174 236,134 344,142 C416,148 456,168 480,192 C520,174 584,186 616,232 C644,274 622,340 564,376 C508,412 454,424 416,456 C380,484 316,472 272,424 C216,364 186,284 180,224 Z" fill="url(#fatCream)"/>
+    <!-- Striploin side -->
+    <path d="M196,222 C192,182 246,150 342,158 C402,164 434,182 444,202 L386,436 C352,456 306,442 274,404 C226,348 202,276 196,222 Z" fill="url(#beefRed)"/>
+    <!-- Tenderloin side -->
+    <path d="M472,212 C516,192 572,204 598,242 C620,276 602,332 552,362 C508,388 468,390 444,374 Z" fill="url(#beefRed)"/>
+    <!-- Signature white T-shaped bone -->
+    <path d="M356,144 L512,184 C522,188 520,204 506,204 L468,204 L424,444 C420,458 400,456 402,440 L440,206 L352,164 C340,158 344,142 356,144 Z" fill="url(#boneIvory)" stroke="#D4B7A4" stroke-width="2.5"/>
+    <g stroke="#F4DDD0" stroke-width="2.4" fill="none" opacity="0.62" stroke-linecap="round">
+      <path d="M224,230 C272,216 336,220 398,244"/>
+      <path d="M236,286 C284,274 342,278 394,298"/>
+      <path d="M266,346 C308,336 350,342 384,360"/>
+      <path d="M484,264 C520,256 558,266 582,292"/>
+      <path d="M476,314 C512,310 546,320 564,336"/>
+    </g>
+  
+  </g>
+</svg>

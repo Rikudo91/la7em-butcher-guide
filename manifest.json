@@ -1,0 +1,18 @@
+{
+  "name": "لحّام — دليل الجزار اللبناني الفرنسي",
+  "short_name": "La7em لحّام",
+  "description": "Visual Lebanese, French & English beef butcher guide with interactive cow anatomy map, butcher counter photos, and Lebanese cooking dishes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF6F0",
+  "theme_color": "#7A1C1C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

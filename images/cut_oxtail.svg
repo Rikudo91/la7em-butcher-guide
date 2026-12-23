@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3A24"/>
+      <stop offset="50%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#3B2314"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFC4A0"/>
+      <stop offset="55%" stop-color="#CFAF86"/>
+      <stop offset="100%" stop-color="#BD9A6E"/>
+    </linearGradient>
+    <radialGradient id="tailMeat" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#A8242C"/>
+      <stop offset="65%" stop-color="#84181F"/>
+      <stop offset="100%" stop-color="#5D1016"/>
+    </radialGradient>
+    <radialGradient id="boneGrad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#E7C2B2"/>
+      <stop offset="55%" stop-color="#F6EDE2"/>
+      <stop offset="100%" stop-color="#DFCFC0"/>
+    </radialGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E0E06" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#wood)"/>
+  <g stroke="#2F1B0E" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="95" x2="800" y2="85"/><line x1="0" y1="220" x2="800" y2="210"/>
+    <line x1="0" y1="350" x2="800" y2="342"/><line x1="0" y1="475" x2="800" y2="466"/>
+  </g>
+  <polygon points="78,108 682,66 748,468 122,530" fill="#2A170C" opacity="0.38" transform="translate(6,10)"/>
+  <polygon points="78,108 682,66 748,468 122,530" fill="url(#paper)"/>
+
+  <!-- 5 Graduated Oxtail (Queue de boeuf) Cross-Cut Segments -->
+  <g filter="url(#shadow)">
+    <!-- Large base segment 1 -->
+    <g transform="translate(275, 250)">
+      <ellipse cx="0" cy="18" rx="92" ry="74" fill="#581116"/>
+      <ellipse cx="0" cy="0" rx="92" ry="74" fill="#EFE0CE"/>
+      <ellipse cx="0" cy="0" rx="84" ry="67" fill="url(#tailMeat)"/>
+      <path d="M-64,-16 C-34,-44 30,-46 62,-14 M-58,28 C-20,48 30,48 60,22" stroke="#F2D7C4" stroke-width="3" fill="none" opacity="0.65"/>
+      <!-- Star-shaped central vertebra bone -->
+      <path d="M0,-38 L12,-14 L38,-10 L16,8 L24,34 L0,18 L-24,34 L-16,8 L-38,-10 L-12,-14 Z" fill="url(#boneGrad)" stroke="#D4B7A4" stroke-width="2"/>
+      <circle cx="0" cy="0" r="10" fill="#C97B74" opacity="0.65"/>
+    </g>
+
+    <!-- Medium-large segment 2 -->
+    <g transform="translate(475, 222)">
+      <ellipse cx="0" cy="16" rx="76" ry="62" fill="#581116"/>
+      <ellipse cx="0" cy="0" rx="76" ry="62" fill="#EFE0CE"/>
+      <ellipse cx="0" cy="0" rx="69" ry="55" fill="url(#tailMeat)"/>
+      <path d="M-50,-12 C-24,-34 26,-34 50,-10 M-44,24 C-14,38 24,36 48,16" stroke="#F2D7C4" stroke-width="2.5" fill="none" opacity="0.6"/>
+      <path d="M0,-30 L10,-10 L30,-8 L13,6 L18,26 L0,14 L-18,26 L-13,6 L-30,-8 L-10,-10 Z" fill="url(#boneGrad)" stroke="#D4B7A4" stroke-width="2"/>
+      <circle cx="0" cy="0" r="8" fill="#C97B74" opacity="0.65"/>
+    </g>
+
+    <!-- Medium segment 3 -->
+    <g transform="translate(382, 386)">
+      <ellipse cx="0" cy="14" rx="68" ry="54" fill="#581116"/>
+      <ellipse cx="0" cy="0" rx="68" ry="54" fill="#EFE0CE"/>
+      <ellipse cx="0" cy="0" rx="61" ry="48" fill="url(#tailMeat)"/>
+      <path d="M0,-26 L8,-9 L26,-6 L11,5 L16,22 L0,12 L-16,22 L-11,5 L-26,-6 L-8,-9 Z" fill="url(#boneGrad)" stroke="#D4B7A4" stroke-width="2"/>
+      <circle cx="0" cy="0" r="7" fill="#C97B74" opacity="0.65"/>
+    </g>
+
+    <!-- Smaller segment 4 -->
+    <g transform="translate(566, 354)">
+      <ellipse cx="0" cy="12" rx="56" ry="45" fill="#581116"/>
+      <ellipse cx="0" cy="0" rx="56" ry="45" fill="#EFE0CE"/>
+      <ellipse cx="0" cy="0" rx="50" ry="39" fill="url(#tailMeat)"/>
+      <path d="M0,-20 L7,-7 L20,-5 L9,4 L12,18 L0,9 L-12,18 L-9,4 L-20,-5 L-7,-7 Z" fill="url(#boneGrad)" stroke="#D4B7A4" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="5.5" fill="#C97B74" opacity="0.65"/>
+    </g>
+
+    <!-- Tip segment 5 -->
+    <g transform="translate(226, 396)">
+      <ellipse cx="0" cy="10" rx="46" ry="38" fill="#581116"/>
+      <ellipse cx="0" cy="0" rx="46" ry="38" fill="#EFE0CE"/>
+      <ellipse cx="0" cy="0" rx="41" ry="33" fill="url(#tailMeat)"/>
+      <path d="M0,-16 L5,-6 L16,-4 L7,3 L10,14 L0,8 L-10,14 L-7,3 L-16,-4 L-5,-6 Z" fill="url(#boneGrad)" stroke="#D4B7A4" stroke-width="1.6"/>
+      <circle cx="0" cy="0" r="4.5" fill="#C97B74" opacity="0.65"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3A24"/>
+      <stop offset="50%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#3B2314"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E1C7A4"/>
+      <stop offset="55%" stop-color="#D0B188"/>
+      <stop offset="100%" stop-color="#BD9A6E"/>
+    </linearGradient>
+    <linearGradient id="beefRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#B12A32"/>
+      <stop offset="55%" stop-color="#8C1C23"/>
+      <stop offset="100%" stop-color="#6A1318"/>
+    </linearGradient>
+    <linearGradient id="lambRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#C44149"/>
+      <stop offset="55%" stop-color="#9E2A32"/>
+      <stop offset="100%" stop-color="#791D23"/>
+    </linearGradient>
+    <linearGradient id="organDark" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#7D1A22"/>
+      <stop offset="55%" stop-color="#5B1017"/>
+      <stop offset="100%" stop-color="#3F0A10"/>
+    </linearGradient>
+    <linearGradient id="fatCream" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FBF3E8"/>
+      <stop offset="60%" stop-color="#EFE0CC"/>
+      <stop offset="100%" stop-color="#DFC8AC"/>
+    </linearGradient>
+    <linearGradient id="boneIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3EA"/>
+      <stop offset="60%" stop-color="#EBDCCB"/>
+      <stop offset="100%" stop-color="#D6C0AA"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1E0E06" flood-opacity="0.45"/>
+    </filter>
+    
+  </defs>
+  <rect width="800" height="600" fill="url(#wood)"/>
+  <g stroke="#2F1B0E" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="88" x2="800" y2="78"/><line x1="0" y1="205" x2="800" y2="195"/>
+    <line x1="0" y1="330" x2="800" y2="322"/><line x1="0" y1="455" x2="800" y2="446"/>
+  </g>
+  <polygon points="74,110 684,60 754,458 122,534" fill="#2A170C" opacity="0.36" transform="translate(6,10)"/>
+  <polygon points="74,110 684,60 754,458 122,534" fill="url(#paper)"/>
+  <path d="M168,124 L410,275 L702,202 M230,486 L450,322 L704,414" stroke="#A68256" stroke-width="2" fill="none" opacity="0.32"/>
+  <g filter="url(#drop)">
+    
+    <!-- Sawda (Fresh glossy deep-mahogany Liver lobe + thick clean slices) -->
+    <path d="M158,284 C148,202 232,144 358,156 C462,166 534,216 520,288 C508,352 414,390 304,386 C214,382 166,342 158,284 Z" fill="#32060B" transform="translate(0,18)"/>
+    <path d="M158,284 C148,202 232,144 358,156 C462,166 534,216 520,288 C508,352 414,390 304,386 C214,382 166,342 158,284 Z" fill="url(#organDark)"/>
+    <!-- Glossy mirror sheen typical of ultra-fresh Lebanese Sawda -->
+    <ellipse cx="294" cy="222" rx="112" ry="30" fill="#FFFFFF" opacity="0.14" transform="rotate(-12 294 222)"/>
+    <!-- Two cleanly cut raw slices beside it -->
+    <g transform="translate(495,280) rotate(14)">
+      <ellipse cx="0" cy="14" rx="96" ry="52" fill="#32060B"/>
+      <ellipse cx="0" cy="0" rx="96" ry="52" fill="url(#organDark)"/>
+      <ellipse cx="-22" cy="-12" rx="44" ry="12" fill="#FFFFFF" opacity="0.13"/>
+    </g>
+    <g transform="translate(454,384) rotate(-8)">
+      <ellipse cx="0" cy="14" rx="92" ry="48" fill="#32060B"/>
+      <ellipse cx="0" cy="0" rx="92" ry="48" fill="url(#organDark)"/>
+      <ellipse cx="-18" cy="-10" rx="40" ry="11" fill="#FFFFFF" opacity="0.13"/>
+    </g>
+  
+  </g>
+</svg>

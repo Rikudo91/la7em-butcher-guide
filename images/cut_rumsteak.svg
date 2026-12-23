@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3A24"/>
+      <stop offset="50%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#3B2314"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E1C7A4"/>
+      <stop offset="55%" stop-color="#D0B188"/>
+      <stop offset="100%" stop-color="#BD9A6E"/>
+    </linearGradient>
+    <linearGradient id="beefRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#B12A32"/>
+      <stop offset="55%" stop-color="#8C1C23"/>
+      <stop offset="100%" stop-color="#6A1318"/>
+    </linearGradient>
+    <linearGradient id="lambRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#C44149"/>
+      <stop offset="55%" stop-color="#9E2A32"/>
+      <stop offset="100%" stop-color="#791D23"/>
+    </linearGradient>
+    <linearGradient id="organDark" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#7D1A22"/>
+      <stop offset="55%" stop-color="#5B1017"/>
+      <stop offset="100%" stop-color="#3F0A10"/>
+    </linearGradient>
+    <linearGradient id="fatCream" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FBF3E8"/>
+      <stop offset="60%" stop-color="#EFE0CC"/>
+      <stop offset="100%" stop-color="#DFC8AC"/>
+    </linearGradient>
+    <linearGradient id="boneIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3EA"/>
+      <stop offset="60%" stop-color="#EBDCCB"/>
+      <stop offset="100%" stop-color="#D6C0AA"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1E0E06" flood-opacity="0.45"/>
+    </filter>
+    
+  </defs>
+  <rect width="800" height="600" fill="url(#wood)"/>
+  <g stroke="#2F1B0E" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="88" x2="800" y2="78"/><line x1="0" y1="205" x2="800" y2="195"/>
+    <line x1="0" y1="330" x2="800" y2="322"/><line x1="0" y1="455" x2="800" y2="446"/>
+  </g>
+  <polygon points="74,110 684,60 754,458 122,534" fill="#2A170C" opacity="0.36" transform="translate(6,10)"/>
+  <polygon points="74,110 684,60 754,458 122,534" fill="url(#paper)"/>
+  <path d="M168,124 L410,275 L702,202 M230,486 L450,322 L704,414" stroke="#A68256" stroke-width="2" fill="none" opacity="0.32"/>
+  <g filter="url(#drop)">
+    
+    <!-- Rumsteak: two thick lean oval-trapezoid French rump steaks -->
+    <g transform="translate(-52,-18) rotate(-8 340 280)">
+      <path d="M180,264 C180,200 250,156 352,158 C440,160 492,202 490,266 C488,332 426,374 334,376 C244,378 180,328 180,264 Z" fill="#5C1217" transform="translate(0,22)"/>
+      <path d="M180,264 C180,200 250,156 352,158 C440,160 492,202 490,266 C488,332 426,374 334,376 C244,378 180,328 180,264 Z" fill="url(#beefRed)"/>
+      <path d="M214,218 C278,196 376,198 446,232 M212,272 C284,254 382,256 452,286 M236,322 C300,310 374,312 428,330" stroke="#F3D6C6" stroke-width="2.2" fill="none" opacity="0.52"/>
+    </g>
+    <g transform="translate(145,78) rotate(10 460 320)">
+      <path d="M270,280 C272,222 332,182 422,184 C500,186 544,224 542,282 C540,340 484,378 404,378 C326,378 268,336 270,280 Z" fill="#5C1217" transform="translate(0,22)"/>
+      <path d="M270,280 C272,222 332,182 422,184 C500,186 544,224 542,282 C540,340 484,378 404,378 C326,378 268,336 270,280 Z" fill="url(#beefRed)"/>
+      <path d="M300,240 C356,222 440,224 504,252 M302,290 C362,276 446,278 504,302" stroke="#F3D6C6" stroke-width="2" fill="none" opacity="0.5"/>
+    </g>
+  
+  </g>
+</svg>

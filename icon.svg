@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#7A1C1C"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#E5C89E" stroke-width="6" stroke-opacity="0.35"/>
+  <g transform="translate(56, 130) scale(0.8)" fill="#FAF6F0">
+    <path d="M98,74 C76,72 52,78 36,92 C22,104 16,120 18,136 C20,152 34,158 50,156 C64,154 78,150 92,162 C98,176 98,216 98,256 C98,270 106,278 118,278 C130,278 136,268 136,254 L142,202 C188,208 268,208 320,198 L334,254 C338,270 346,278 358,278 C370,278 378,268 376,252 L366,184 C384,174 398,158 408,134 C416,114 416,86 402,68 C388,50 356,42 308,42 C254,42 198,46 146,56 C128,60 112,75 98,74 Z"/>
+    <path d="M406,96 C428,96 442,118 446,154 C448,166 442,174 434,174 C428,174 424,166 422,154 C418,128 412,116 400,114 Z"/>
+  </g>
+  <text x="256" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#F3DEC0" letter-spacing="4">LA7EM</text>
+</svg>

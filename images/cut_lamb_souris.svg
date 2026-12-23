@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B3A24"/>
+      <stop offset="50%" stop-color="#4A2E1B"/>
+      <stop offset="100%" stop-color="#3B2314"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E1C7A4"/>
+      <stop offset="55%" stop-color="#D0B188"/>
+      <stop offset="100%" stop-color="#BD9A6E"/>
+    </linearGradient>
+    <linearGradient id="beefRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#B12A32"/>
+      <stop offset="55%" stop-color="#8C1C23"/>
+      <stop offset="100%" stop-color="#6A1318"/>
+    </linearGradient>
+    <linearGradient id="lambRed" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#C44149"/>
+      <stop offset="55%" stop-color="#9E2A32"/>
+      <stop offset="100%" stop-color="#791D23"/>
+    </linearGradient>
+    <linearGradient id="organDark" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#7D1A22"/>
+      <stop offset="55%" stop-color="#5B1017"/>
+      <stop offset="100%" stop-color="#3F0A10"/>
+    </linearGradient>
+    <linearGradient id="fatCream" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FBF3E8"/>
+      <stop offset="60%" stop-color="#EFE0CC"/>
+      <stop offset="100%" stop-color="#DFC8AC"/>
+    </linearGradient>
+    <linearGradient id="boneIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3EA"/>
+      <stop offset="60%" stop-color="#EBDCCB"/>
+      <stop offset="100%" stop-color="#D6C0AA"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1E0E06" flood-opacity="0.45"/>
+    </filter>
+    
+  </defs>
+  <rect width="800" height="600" fill="url(#wood)"/>
+  <g stroke="#2F1B0E" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="88" x2="800" y2="78"/><line x1="0" y1="205" x2="800" y2="195"/>
+    <line x1="0" y1="330" x2="800" y2="322"/><line x1="0" y1="455" x2="800" y2="446"/>
+  </g>
+  <polygon points="74,110 684,60 754,458 122,534" fill="#2A170C" opacity="0.36" transform="translate(6,10)"/>
+  <polygon points="74,110 684,60 754,458 122,534" fill="url(#paper)"/>
+  <path d="M168,124 L410,275 L702,202 M230,486 L450,322 L704,414" stroke="#A68256" stroke-width="2" fill="none" opacity="0.32"/>
+  <g filter="url(#drop)">
+    
+    <!-- Souris d'agneau (2 Whole Lamb Shanks - iconic pear/mouse shape with bone protruding) -->
+    <g transform="translate(-30,-20) rotate(-14 320 260)">
+      <rect x="440" y="218" width="142" height="30" rx="14" fill="url(#boneIvory)" stroke="#CBB299" stroke-width="2"/>
+      <path d="M168,242 C164,186 232,148 332,162 C416,174 474,202 478,236 C482,268 416,304 326,314 C232,324 172,294 168,242 Z" fill="#63161C" transform="translate(0,18)"/>
+      <path d="M168,242 C164,186 232,148 332,162 C416,174 474,202 478,236 C482,268 416,304 326,314 C232,324 172,294 168,242 Z" fill="url(#lambRed)"/>
+      <path d="M214,226 C288,206 376,208 446,228 M218,268 C294,254 378,254 442,248" stroke="#F4DCD0" stroke-width="3" fill="none" opacity="0.62"/>
+    </g>
+    <g transform="translate(76,125) rotate(8 420 280)">
+      <rect x="454" y="226" width="136" height="28" rx="13" fill="url(#boneIvory)" stroke="#CBB299" stroke-width="2"/>
+      <path d="M188,248 C184,194 248,158 344,170 C424,182 480,208 484,240 C488,270 424,304 338,314 C248,324 192,296 188,248 Z" fill="#63161C" transform="translate(0,18)"/>
+      <path d="M188,248 C184,194 248,158 344,170 C424,182 480,208 484,240 C488,270 424,304 338,314 C248,324 192,296 188,248 Z" fill="url(#lambRed)"/>
+      <path d="M234,232 C304,214 388,216 454,234 M238,272 C308,260 388,260 450,252" stroke="#F4DCD0" stroke-width="2.8" fill="none" opacity="0.6"/>
+    </g>
+  
+  </g>
+</svg>
