@@ -53,8 +53,8 @@
   const UI = {
     ar: {
       appTitle: 'لحّام · La7em',
-      appSub: 'الدليل اللبناني · الفرنسي · الإيطالي · الإنكليزي',
-      searchPlaceholder: 'ابحث: هبرة، سودة، قورما، ossobuco، fiorentina، jarret...',
+      appSub: 'دليل اللحمة بأربع لغات',
+      searchPlaceholder: 'ابحث عن قطعة أو طبخة',
       mapTitles: {
         beef: 'خريطة العجل والبقر التفاعلية',
         lamb: 'خريطة تقطيع الخروف التفاعلية',
@@ -76,8 +76,6 @@
         offal: '🫀 أحشاء'
       },
       cutsCount: (n) => `${n} قطعة`,
-      fromSheet: 'من ملفك',
-      addedCut: 'إضافة',
       tabCow: 'الخريطة',
       tabCuts: 'كل القطع',
       tabDishes: 'حسب الطبخة',
@@ -87,7 +85,6 @@
       back: 'رجوع',
       butcherPhotoTag: 'هكذا تبدو عند اللحام',
       illustratedTag: 'رسم توضيحي للجزار',
-      butcherLookLabel: 'كيف تتعرف عليها في واجهة اللحام:',
       lebaneseLabel: 'الاسم اللبناني 🇱🇧',
       frenchLabel: 'بالفرنسية 🇫🇷',
       italianLabel: 'بالإيطالية 🇮🇹',
@@ -99,9 +96,6 @@
       },
       butcherCardTitleFr: 'كيف تطلبها من الجزار الفرنسي 🇫🇷',
       butcherCardTitleIt: 'كيف تطلبها من الجزار الإيطالي 🇮🇹',
-      weightLabel: 'الكمية:',
-      showButcherBtnFr: 'اعرض للجزار الفرنسي 🇫🇷',
-      showButcherBtnIt: 'اعرض للجزار الإيطالي 🇮🇹',
       copyBtnFr: 'نسخ بالفرنسية',
       copyBtnIt: 'نسخ بالإيطالية',
       copiedBtn: 'تم النسخ ✓',
@@ -121,9 +115,13 @@
       modalTitleIt: 'بطاقة للجزار الإيطالي · Per il macellaio 🇮🇹',
       emptyTitle: 'لم نجد قطعة مطابقة لبحثك',
       emptyBtn: 'عرض كل القطع',
-      dishesCount: (n) => `${n} أطباق`,
       searchingAll: 'البحث يشمل البقر والخروف والأحشاء معاً',
       alsoCalled: 'ويُسمّى أيضاً:',
+      showButcher: 'اعرض للجزار',
+      less: 'كمية أقل',
+      more: 'كمية أكثر',
+      aboutTitle: 'عن هذه القطعة',
+      lookTitle: 'كيف تعرفها عند اللحام',
       recipe: 'الوصفة',
       serves: (n) => `تكفي ${n}`,
       ingredients: 'المكوّنات',
@@ -133,8 +131,8 @@
     },
     en: {
       appTitle: 'La7em · لحّام',
-      appSub: 'Lebanese · French · Italian · English Butcher Guide',
-      searchPlaceholder: 'Search 39 cuts: Habra, Sawda, Ossobuco, Fiorentina, Jarret...',
+      appSub: 'Lebanese meat guide',
+      searchPlaceholder: 'Search a cut or a dish',
       mapTitles: {
         beef: 'Interactive Cow & Veal Map',
         lamb: 'Interactive Lamb Cuts Map',
@@ -155,9 +153,7 @@
         lamb: '🐑 Lamb',
         offal: '🫀 Offal'
       },
-      cutsCount: (n) => `${n} cuts`,
-      fromSheet: 'From Sheet',
-      addedCut: 'Extra',
+      cutsCount: (n) => `${n} ${n === 1 ? 'cut' : 'cuts'}`,
       tabCow: 'Map',
       tabCuts: 'All Cuts',
       tabDishes: 'By Dish',
@@ -167,7 +163,6 @@
       back: 'Back',
       butcherPhotoTag: 'How it looks at the butcher',
       illustratedTag: 'Butcher visual guide',
-      butcherLookLabel: 'What to look for in the butcher display:',
       lebaneseLabel: 'Lebanese Name 🇱🇧',
       frenchLabel: 'French Butcher 🇫🇷',
       italianLabel: 'Italian Macelleria 🇮🇹',
@@ -179,9 +174,6 @@
       },
       butcherCardTitleFr: 'Show / Say to the French Butcher 🇫🇷',
       butcherCardTitleIt: 'Show / Say to the Italian Butcher 🇮🇹',
-      weightLabel: 'Weight:',
-      showButcherBtnFr: 'Full Screen — French 🇫🇷',
-      showButcherBtnIt: 'Full Screen — Italian 🇮🇹',
       copyBtnFr: 'Copy French',
       copyBtnIt: 'Copy Italian',
       copiedBtn: 'Copied ✓',
@@ -201,9 +193,13 @@
       modalTitleIt: 'Show to Butcher · Per il macellaio 🇮🇹',
       emptyTitle: 'No meat cuts match your search',
       emptyBtn: 'Show all cuts',
-      dishesCount: (n) => `${n} dishes`,
       searchingAll: 'Searching across Beef, Lamb & Offal',
       alsoCalled: 'Also called:',
+      showButcher: 'Show to butcher',
+      less: 'Less',
+      more: 'More',
+      aboutTitle: 'About this cut',
+      lookTitle: 'How to recognise it',
       recipe: 'Recipe',
       serves: (n) => `serves ${n}`,
       ingredients: 'Ingredients',
@@ -227,7 +223,8 @@
     selectedCutId: MEAT_CUTS[0].id,
     detailOpenMobile: false,
     weight: '500 g',
-    modalOpen: false
+    modalOpen: false,
+    openSections: new Set() // folded sections and recipes the user has opened on this cut
   };
 
   const WEIGHTS = ['250 g', '500 g', '750 g', '1 kg', '1.5 kg'];
@@ -366,6 +363,15 @@
       .map((r) => r.cut);
   }
 
+  // A folding section that stays open when the page is redrawn.
+  function renderFold(id, title, body) {
+    return `
+      <details class="fold" data-open-id="${id}" ${state.openSections.has(id) ? 'open' : ''}>
+        <summary><h3>${title}</h3></summary>
+        <div class="fold-body">${body}</div>
+      </details>`;
+  }
+
   function renderRecipe(d) {
     const r = RECIPES[d.nameEn];
     if (!r) return '';
@@ -373,7 +379,7 @@
     const ar = state.lang === 'ar';
     const list = (items) => items.map((i) => `<li>${i}</li>`).join('');
     return `
-      <details class="recipe">
+      <details class="recipe" data-open-id="recipe:${d.nameEn}" ${state.openSections.has(`recipe:${d.nameEn}`) ? 'open' : ''}>
         <summary>📖 ${strings.recipe} · ${ar ? r.timeAr : r.timeEn} · ${strings.serves(r.serves)}</summary>
         <h4>${strings.ingredients}</h4>
         <ul>${list(ar ? r.ingAr : r.ingEn)}</ul>
@@ -437,6 +443,7 @@
         state.method = 'all';
         const firstOfAnimal = MEAT_CUTS.find((c) => c.animal === nextAnimal);
         if (firstOfAnimal) state.selectedCutId = firstOfAnimal.id;
+        state.openSections.clear();
         if (window.innerWidth >= 900) state.desktopMode = 'cuts';
         else if (state.mobileTab === 'dishes') state.mobileTab = 'cow';
         renderAll();
@@ -483,7 +490,7 @@
     const zonePillWrap = $('cow-zone-pill-wrap');
     if (state.selectedZone && ALL_ZONES[state.selectedZone]) {
       const z = ALL_ZONES[state.selectedZone];
-      const zLabel = state.lang === 'ar' ? `${z.ar} · ${z.fr} · ${z.it}` : `${z.en} · ${z.fr} · ${z.it}`;
+      const zLabel = state.lang === 'ar' ? z.shortAr : z.shortEn;
       zonePillWrap.innerHTML = `<span class="cow-zone-pill">${zLabel}<button class="cow-reset-btn" id="clear-zone-btn" aria-label="Clear">×</button></span>`;
       $('clear-zone-btn').addEventListener('click', () => {
         state.selectedZone = null;
@@ -584,14 +591,11 @@
     } else {
       gridEl.innerHTML = filtered.map((cut) => {
         const isSel = cut.id === state.selectedCutId;
-        let badge = '';
-        if (cross) {
-          badge = `<span class="cut-card-badge cut-card-badge--animal">${strings.animalBadge[cut.animal]}</span>`;
-        } else if (cut.fromSheet) {
-          badge = `<span class="cut-card-badge">${strings.fromSheet}</span>`;
-        } else {
-          badge = `<span class="cut-card-badge cut-card-badge--new">+ ${strings.addedCut}</span>`;
-        }
+        const badge = cross
+          ? `<span class="cut-card-badge">${strings.animalBadge[cut.animal]}</span>`
+          : '';
+        const name = state.lang === 'ar' ? cut.lebaneseAr : cut.lebanesePhonetic;
+        const foreign = state.butcherLang === 'it' ? `🇮🇹 ${cut.italianOrderShort}` : `🇫🇷 ${cut.frenchOrderShort}`;
         return `
           <button type="button" class="cut-card ${isSel ? 'is-selected' : ''}" data-cut-id="${cut.id}">
             <div class="cut-card-media">
@@ -599,14 +603,8 @@
               ${badge}
             </div>
             <div class="cut-card-body">
-              <div class="cut-card-leb">${cut.lebaneseAr}</div>
-              <div class="cut-card-phonetic">${cut.lebanesePhonetic}</div>
-              <div class="cut-card-fr">🇫🇷 ${cut.frenchOrderShort}</div>
-              <div class="cut-card-it">🇮🇹 ${cut.italianOrderShort}</div>
-              <div class="cut-card-footer">
-                <span>${state.lang === 'ar' ? cut.cowRegionAr.split('(')[0].trim() : cut.cowRegionEn.split('(')[0].trim()}</span>
-                <span>${strings.dishesCount(cut.dishes.length)}</span>
-              </div>
+              <div class="cut-card-leb">${name}</div>
+              <div class="cut-card-foreign" dir="ltr">${foreign}</div>
             </div>
           </button>
         `;
@@ -615,14 +613,13 @@
       gridEl.querySelectorAll('.cut-card').forEach((card) => {
         card.addEventListener('click', () => {
           state.selectedCutId = card.dataset.cutId;
+          state.openSections.clear();
+          $('detail-pane').scrollTop = 0;
           state.dishOrigin = 'all';
           if (window.innerWidth < 900) {
             state.detailOpenMobile = true;
           }
           renderAll();
-          if (window.innerWidth < 900) {
-            $('detail-pane').scrollTop = 0;
-          }
         });
       });
     }
@@ -651,6 +648,35 @@
       </div>`;
   }
 
+  // Always-visible bar: pick the weight and open the full-screen butcher card.
+  function renderOrderBar(cut) {
+    const strings = t();
+    const i = WEIGHTS.indexOf(state.weight);
+    $('order-bar').innerHTML = `
+      <div class="weight-stepper">
+        <button type="button" data-step="-1" aria-label="${strings.less}" ${i === 0 ? 'disabled' : ''}>−</button>
+        <output dir="ltr" aria-live="polite">${state.weight}</output>
+        <button type="button" data-step="1" aria-label="${strings.more}" ${i === WEIGHTS.length - 1 ? 'disabled' : ''}>+</button>
+      </div>
+      <button type="button" class="btn-show-butcher" id="open-butcher-modal">${strings.showButcher} ${state.butcherLang === 'it' ? '🇮🇹' : '🇫🇷'}</button>
+    `;
+    $('order-bar').querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.weight = WEIGHTS[i + Number(btn.dataset.step)];
+        saveSettings();
+        renderOrderBar(cut);
+        renderButcherModal(cut);
+        const same = $('order-bar').querySelector(`[data-step="${btn.dataset.step}"]`);
+        (same.disabled ? $('open-butcher-modal') : same).focus();
+      });
+    });
+    $('open-butcher-modal').addEventListener('click', () => {
+      state.modalOpen = true;
+      renderButcherModal(cut);
+      $('close-butcher-modal').focus();
+    });
+  }
+
   function renderDetailPane(cut) {
     const strings = t();
     const pane = $('detail-pane');
@@ -662,7 +688,6 @@
     const isItOrder = state.butcherLang === 'it';
     const orderPhrase = isItOrder ? cut.italianOrderPhrase : cut.frenchOrderPhrase;
     const orderCardTitle = isItOrder ? strings.butcherCardTitleIt : strings.butcherCardTitleFr;
-    const showBtnLabel = isItOrder ? strings.showButcherBtnIt : strings.showButcherBtnFr;
     const copyBtnLabel = isItOrder ? strings.copyBtnIt : strings.copyBtnFr;
 
     const visibleDishes = cut.dishes.filter((d) => {
@@ -671,125 +696,27 @@
       return true;
     });
 
-    $('detail-content').innerHTML = `
-      <!-- 1. QUAD-LINGUAL IDENTITY (Lebanese · French · Italian · English) -->
-      <section class="trilingual-card">
-        <div class="leb-hero-row">
-          <div>
-            <div class="leb-kicker">🇱🇧 ${strings.lebaneseLabel} · ${strings.animalBadge[cut.animal]}</div>
-            <h2 class="leb-title">${cut.lebaneseAr}</h2>
-            <div class="leb-phonetic">${cut.lebanesePhonetic}</div>
-          </div>
-          <span class="dish-tag ${cut.fromSheet ? '' : 'dish-tag--leb'}">
-            ${cut.fromSheet ? strings.fromSheet : '+ ' + strings.addedCut}
-          </span>
+    const ar = state.lang === 'ar';
+    const about = `
+      <p>${ar ? cut.descriptionAr : cut.descriptionEn}</p>
+      <p>${ar ? cut.lebaneseNoteAr : cut.lebaneseNoteEn}</p>`;
+    const location = `
+      <div class="location-grid">
+        <div>
+          ${renderAnimalSvg({ animal: cut.animal, activeZones: cut.cowZones, interactive: false, lang: state.lang, compact: true })}
         </div>
-
-        <p style="margin:0;font-size:14px;opacity:0.88;">
-          ${state.lang === 'ar' ? cut.descriptionAr : cut.descriptionEn}
-        </p>
-
-        <div class="lang-rows">
-          <div class="lang-row">
-            <span class="lang-flag">${strings.frenchLabel}</span>
-            <span class="lang-val lang-val--fr" dir="ltr">${cut.frenchName}</span>
-          </div>
-          <div class="lang-row">
-            <span class="lang-flag">${strings.italianLabel}</span>
-            <span class="lang-val lang-val--it" dir="ltr">${cut.italianName}</span>
-          </div>
-          <div class="lang-row">
-            <span class="lang-flag">${strings.englishLabel}</span>
-            <span class="lang-val" dir="ltr">${cut.englishName}</span>
-          </div>
+        <div class="location-meta">
+          <div class="location-region-ar">${cut.cowRegionAr}</div>
+          <div class="location-region-fr" dir="ltr">🇫🇷 ${cut.cowRegionFr}</div>
+          <div class="location-region-it" dir="ltr">🇮🇹 ${cut.cowRegionIt}</div>
+          <div class="location-region-en" dir="ltr">🇬🇧 ${cut.cowRegionEn}</div>
         </div>
-
-        ${renderOtherNames(cut)}
-
-        <div class="leb-note">
-          <strong>🇱🇧 </strong>${state.lang === 'ar' ? cut.lebaneseNoteAr : cut.lebaneseNoteEn}
-        </div>
-      </section>
-
-      ${cut.methods.includes('raw') ? `
-      <section class="raw-warning" role="note">
-        <div class="raw-warning-title">⚠️ ${strings.rawTitle}</div>
-        <p>${strings.rawText}</p>
-      </section>` : ''}
-
-      <!-- 2. HOW IT LOOKS AT THE BUTCHER -->
-      <section class="butcher-photo-card">
-        <div class="butcher-photo-frame">
-          <img src="${getImageSrc(cut.imageKey)}" alt="${cut.lebaneseAr} at the butcher counter" />
-          <div class="photo-caption-bar">
-            <span class="photo-tag">${isIllustrated ? strings.illustratedTag : strings.butcherPhotoTag}</span>
-          </div>
-        </div>
-        ${renderPhotoCredit(cut)}
-        <div class="butcher-look-box">
-          <div class="butcher-look-label">👀 ${strings.butcherLookLabel}</div>
-          <p class="butcher-look-text">${state.lang === 'ar' ? cut.butcherLookAr : cut.butcherLookEn}</p>
-        </div>
-      </section>
-
-      <!-- 3. ANATOMICAL LOCATION -->
-      <section class="location-card">
-        <h3 class="card-section-title">${strings.animalBadge[cut.animal].split(' ')[0]} ${strings.locationTitle[cut.animal]}</h3>
-        <div class="location-grid">
-          <div>
-            ${renderAnimalSvg({ animal: cut.animal, activeZones: cut.cowZones, interactive: false, lang: state.lang, compact: true })}
-          </div>
-          <div class="location-meta">
-            <div class="location-region-ar">${cut.cowRegionAr}</div>
-            <div class="location-region-fr" dir="ltr">🇫🇷 ${cut.cowRegionFr}</div>
-            <div class="location-region-it" dir="ltr">🇮🇹 ${cut.cowRegionIt}</div>
-            <div class="location-region-en" dir="ltr">🇬🇧 ${cut.cowRegionEn}</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. SHOW TO THE BUTCHER CARD (FRENCH 🇫🇷 / ITALIAN 🇮🇹 TOGGLE) -->
-      <section class="butcher-order-card ${isItOrder ? 'butcher-order-card--it' : ''}">
-        <div class="butcher-order-head">
-          <span class="butcher-order-title">🗣️ ${orderCardTitle}</span>
-          <div class="butcher-lang-switch" role="group" aria-label="Butcher counter language">
-            <button type="button" class="butcher-lang-btn ${!isItOrder ? 'is-active' : ''}" data-blang="fr">🇫🇷 Français</button>
-            <button type="button" class="butcher-lang-btn ${isItOrder ? 'is-active' : ''}" data-blang="it">🇮🇹 Italiano</button>
-          </div>
-        </div>
-        <p class="butcher-quote">« ${orderPhrase} »</p>
-        <div class="weight-row">
-          <span class="weight-label">${strings.weightLabel}</span>
-          ${WEIGHTS.map((w) => `
-            <button type="button" class="weight-chip ${state.weight === w ? 'is-active' : ''}" data-weight="${w}">${w}</button>
-          `).join('')}
-        </div>
-        <div class="butcher-actions">
-          <button type="button" class="btn-show-butcher" id="open-butcher-modal">📱 ${showBtnLabel}</button>
-          <button type="button" class="btn-copy-fr" id="copy-fr-btn">📋 ${copyBtnLabel}</button>
-        </div>
-      </section>
-
-      <!-- 5. QUICK METRICS -->
-      <section class="metrics-row">
-        <div class="metric-box">
-          <div class="metric-label">${strings.tenderness}</div>
-          <div class="metric-val">${renderDots(cut.tenderness)}</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">${strings.fatLevel}</div>
-          <div class="metric-val">${renderDots(cut.fatLevel)}</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">${strings.cookTime}</div>
-          <div class="metric-val">${state.lang === 'ar' ? cut.cookTimeAr : cut.cookTimeEn}</div>
-        </div>
-      </section>
-
-      <!-- 6. WHAT TO COOK WITH IT (LEBANESE + ITALIAN + CLASSIC) -->
-      <section class="dishes-card">
+      </div>`;
+    const tips = `
+      <p>${ar ? cut.tipsAr : cut.tipsEn}</p>
+      ${cut.lambNoteAr ? `<p class="lamb-note">🐑 ${strings.lambPrefix}${ar ? cut.lambNoteAr : cut.lambNoteEn}</p>` : ''}`;
+    const dishes = `
         <div class="dishes-head-row">
-          <h3 class="card-section-title" style="margin:0;">🍽️ ${strings.dishesTitle} (${visibleDishes.length})</h3>
           <div class="dish-origin-pills" role="group" aria-label="Filter dishes by cuisine">
             <button type="button" class="dish-origin-pill ${state.dishOrigin === 'all' ? 'is-active' : ''}" data-origin="all">${strings.dishFilterAll}</button>
             <button type="button" class="dish-origin-pill ${state.dishOrigin === 'lebanese' ? 'is-active' : ''}" data-origin="lebanese">${strings.dishFilterLeb}</button>
@@ -812,24 +739,71 @@
             </div>
           `).join('')}
         </div>
+`;
+
+    $('detail-content').innerHTML = `
+      <section class="hero-card">
+        <div class="butcher-photo-frame">
+          <img src="${getImageSrc(cut.imageKey)}" alt="${cut.lebaneseAr} — ${cut.englishName}" />
+          <span class="photo-tag">${isIllustrated ? strings.illustratedTag : strings.butcherPhotoTag}</span>
+        </div>
+        ${renderPhotoCredit(cut)}
+        <div class="hero-body">
+          <h2 class="leb-title">${cut.lebaneseAr}</h2>
+          <div class="leb-phonetic">${cut.lebanesePhonetic}</div>
+          ${renderOtherNames(cut)}
+          <div class="lang-rows">
+            <div class="lang-row"><span class="lang-flag">${strings.frenchLabel}</span><span class="lang-val" dir="ltr">${cut.frenchName}</span></div>
+            <div class="lang-row"><span class="lang-flag">${strings.italianLabel}</span><span class="lang-val" dir="ltr">${cut.italianName}</span></div>
+            <div class="lang-row"><span class="lang-flag">${strings.englishLabel}</span><span class="lang-val" dir="ltr">${cut.englishName}</span></div>
+          </div>
+        </div>
       </section>
 
-      <!-- 7. BUTCHER & KITCHEN TIPS -->
-      <section class="tips-card">
-        <div class="tips-title">💡 ${strings.tipsTitle}</div>
-        <p class="tips-text">${state.lang === 'ar' ? cut.tipsAr : cut.tipsEn}</p>
-        ${cut.lambNoteAr ? `
-          <div class="lamb-note">🐑 ${strings.lambPrefix}${state.lang === 'ar' ? cut.lambNoteAr : cut.lambNoteEn}</div>
-        ` : ''}
+      ${cut.methods.includes('raw') ? `
+      <section class="raw-warning" role="note">
+        <div class="raw-warning-title">⚠️ ${strings.rawTitle}</div>
+        <p>${strings.rawText}</p>
+      </section>` : ''}
+
+      <section class="butcher-order-card">
+        <div class="butcher-order-title">${orderCardTitle}</div>
+        <div class="butcher-lang-switch" role="group" aria-label="${ar ? 'لغة الجزار' : 'Butcher language'}">
+          <button type="button" class="butcher-lang-btn ${!isItOrder ? 'is-active' : ''}" data-blang="fr" aria-pressed="${!isItOrder}">🇫🇷 Français</button>
+          <button type="button" class="butcher-lang-btn ${isItOrder ? 'is-active' : ''}" data-blang="it" aria-pressed="${isItOrder}">🇮🇹 Italiano</button>
+        </div>
+        <p class="butcher-quote" lang="${state.butcherLang}">« ${orderPhrase} »</p>
+        <button type="button" class="btn-copy-fr" id="copy-fr-btn">📋 ${copyBtnLabel}</button>
       </section>
+
+      <section class="metrics-row">
+        <div class="metric-box"><div class="metric-label">${strings.tenderness}</div><div class="metric-val">${renderDots(cut.tenderness)}</div></div>
+        <div class="metric-box"><div class="metric-label">${strings.fatLevel}</div><div class="metric-val">${renderDots(cut.fatLevel)}</div></div>
+        <div class="metric-box"><div class="metric-label">${strings.cookTime}</div><div class="metric-val">${ar ? cut.cookTimeAr : cut.cookTimeEn}</div></div>
+      </section>
+
+      ${renderFold('dishes', `🍽️ ${strings.dishesTitle} (${visibleDishes.length})`, dishes)}
+      ${renderFold('look', `👀 ${strings.lookTitle}`, `<p>${ar ? cut.butcherLookAr : cut.butcherLookEn}</p>`)}
+      ${renderFold('location', `📍 ${strings.locationTitle[cut.animal]}`, location)}
+      ${renderFold('tips', `💡 ${strings.tipsTitle}`, tips)}
+      ${renderFold('about', `🇱🇧 ${strings.aboutTitle}`, about)}
     `;
+
+    $('detail-content').querySelectorAll('[data-open-id]').forEach((el) => {
+      el.addEventListener('toggle', () => {
+        if (el.open) state.openSections.add(el.dataset.openId);
+        else state.openSections.delete(el.dataset.openId);
+      });
+    });
+
+    renderOrderBar(cut);
 
     $('detail-content').querySelectorAll('.butcher-lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.butcherLang = btn.dataset.blang;
         saveSettings();
-        renderDetailPane(cut);
-        renderButcherModal(cut);
+        renderAll();
+        $('detail-content').querySelector('.butcher-lang-btn.is-active').focus();
       });
     });
 
@@ -837,21 +811,8 @@
       btn.addEventListener('click', () => {
         state.dishOrigin = btn.dataset.origin;
         renderDetailPane(cut);
+        $('detail-content').querySelector('.dish-origin-pill.is-active').focus();
       });
-    });
-
-    $('detail-content').querySelectorAll('.weight-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        state.weight = chip.dataset.weight;
-        saveSettings();
-        renderDetailPane(cut);
-        renderButcherModal(cut);
-      });
-    });
-
-    $('open-butcher-modal').addEventListener('click', () => {
-      state.modalOpen = true;
-      renderButcherModal(cut);
     });
 
     $('copy-fr-btn').addEventListener('click', () => {

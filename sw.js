@@ -1,8 +1,12 @@
-const CACHE_NAME = 'la7em-butcher-v3';
+const CACHE_NAME = 'la7em-butcher-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './fonts/baloo-arabic.woff2',
+  './fonts/baloo-latin.woff2',
+  './fonts/cairo-arabic.woff2',
+  './fonts/cairo-latin.woff2',
   './data.js',
   './names.js',
   './recipes.js',

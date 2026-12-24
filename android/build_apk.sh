@@ -90,7 +90,7 @@ PYEOF
 
 # 2. Copy web app assets (excluding standalone single-file html)
 cp "$WEB/index.html" "$WEB/styles.css" "$WEB/data.js" "$WEB/names.js" "$WEB/recipes.js" "$WEB/photo-credits.js" "$WEB/cow-svg.js" "$WEB/app.js" "$WEB/manifest.json" "$WEB/icon.svg" "$PROJ/assets/www/"
-cp -r "$WEB/images" "$PROJ/assets/www/"
+cp -r "$WEB/images" "$WEB/fonts" "$PROJ/assets/www/"
 
 # 3. Compile Android resources with aapt2
 "$BT/aapt2" compile --dir "$PROJ/res" -o "$BUILD/res_flat/res.zip"

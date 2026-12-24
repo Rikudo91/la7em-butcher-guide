@@ -17,12 +17,14 @@ for (const file of fs.readdirSync(path.join(root, 'images'))) {
   }
 }
 const images = `window.__LA7EM_IMAGES__ = ${JSON.stringify(embedded)};`;
+const css = read('styles.css').replace(/url\('\.\/(fonts\/[^']+)'\)/g, (_, f) =>
+  `url(data:font/woff2;base64,${fs.readFileSync(path.join(root, f)).toString('base64')})`);
 let html = read('index.html');
 const scripts = [...html.matchAll(/<script src="\.\/(.+?)"><\/script>/g)].map((m) => m[1]);
 const code = [images, ...scripts.map(read)].join('\n');
 
 html = html
-  .replace(/ *<link rel="stylesheet"[^>]*>/, () => `  <style>\n${read('styles.css')}\n</style>`)
+  .replace(/ *<link rel="stylesheet"[^>]*>/, () => `  <style>\n${css}\n</style>`)
   .replace(/(\s*<script src="[^"]+"><\/script>)+/, () => `\n\n  <script>\n${code}\n  </script>`);
 fs.writeFileSync(path.join(root, 'la7em-offline.html'), html);
 console.log('la7em-offline.html rebuilt with', scripts.join(', '));
