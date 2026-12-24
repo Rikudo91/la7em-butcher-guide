@@ -1,4 +1,4 @@
-const CACHE_NAME = 'la7em-butcher-v4';
+const CACHE_NAME = 'la7em-butcher-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const ASSETS = [
   './app.js',
   './manifest.json',
   './icon.svg',
+  './icon-192.png',
   './images/cut_filet.jpg',
   './images/cut_entrecote.jpg',
   './images/cut_faux_filet.jpg',
@@ -32,7 +33,7 @@ const ASSETS = [
   './images/cut_bavette.jpg',
   './images/cut_oxtail.jpg',
   './images/cut_tbone.jpg',
-  './images/cut_rumsteak.svg',
+  './images/cut_rumsteak.jpg',
   './images/cut_picanha.jpg',
   './images/cut_onglet.jpg',
   './images/cut_joues.jpg',
@@ -40,12 +41,12 @@ const ASSETS = [
   './images/cut_marrow.jpg',
   './images/cut_lamb_gigot.jpg',
   './images/cut_lamb_rack.jpg',
-  './images/cut_lamb_souris.svg',
+  './images/cut_lamb_souris.jpg',
   './images/cut_lamb_shoulder.jpg',
   './images/cut_lamb_neck.jpg',
   './images/cut_lamb_breast.jpg',
   './images/cut_lamb_saddle.jpg',
-  './images/cut_awarma.svg',
+  './images/cut_awarma.jpg',
   './images/cut_liyyeh.jpg',
   './images/cut_sawda.jpg',
   './images/cut_lisan.jpg',

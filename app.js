@@ -19,7 +19,7 @@
     cut_bavette: './images/cut_bavette.jpg',
     cut_oxtail: './images/cut_oxtail.jpg',
     cut_tbone: './images/cut_tbone.jpg',
-    cut_rumsteak: './images/cut_rumsteak.svg',
+    cut_rumsteak: './images/cut_rumsteak.jpg',
     cut_picanha: './images/cut_picanha.jpg',
     cut_onglet: './images/cut_onglet.jpg',
     cut_joues: './images/cut_joues.jpg',
@@ -27,12 +27,12 @@
     cut_marrow: './images/cut_marrow.jpg',
     cut_lamb_gigot: './images/cut_lamb_gigot.jpg',
     cut_lamb_rack: './images/cut_lamb_rack.jpg',
-    cut_lamb_souris: './images/cut_lamb_souris.svg',
+    cut_lamb_souris: './images/cut_lamb_souris.jpg',
     cut_lamb_shoulder: './images/cut_lamb_shoulder.jpg',
     cut_lamb_neck: './images/cut_lamb_neck.jpg',
     cut_lamb_breast: './images/cut_lamb_breast.jpg',
     cut_lamb_saddle: './images/cut_lamb_saddle.jpg',
-    cut_awarma: './images/cut_awarma.svg',
+    cut_awarma: './images/cut_awarma.jpg',
     cut_liyyeh: './images/cut_liyyeh.jpg',
     cut_sawda: './images/cut_sawda.jpg',
     cut_lisan: './images/cut_lisan.jpg',
@@ -84,7 +84,6 @@
       dishHint: 'اختر طبخة لبنانية أو إيطالية لتظهر لك القطع الأنسب عند الجزار:',
       back: 'رجوع',
       butcherPhotoTag: 'هكذا تبدو عند اللحام',
-      illustratedTag: 'رسم توضيحي للجزار',
       lebaneseLabel: 'الاسم اللبناني 🇱🇧',
       frenchLabel: 'بالفرنسية 🇫🇷',
       italianLabel: 'بالإيطالية 🇮🇹',
@@ -162,7 +161,6 @@
       dishHint: 'Pick a Lebanese or Italian dish to see the exact cuts to order:',
       back: 'Back',
       butcherPhotoTag: 'How it looks at the butcher',
-      illustratedTag: 'Butcher visual guide',
       lebaneseLabel: 'Lebanese Name 🇱🇧',
       frenchLabel: 'French Butcher 🇫🇷',
       italianLabel: 'Italian Macelleria 🇮🇹',
@@ -684,7 +682,6 @@
     $('detail-back-lbl').textContent = strings.back;
     $('detail-mobile-title').textContent = state.lang === 'ar' ? cut.lebaneseAr : `${cut.lebanesePhonetic} · ${cut.lebaneseAr}`;
 
-    const isIllustrated = IMAGE_MAP[cut.imageKey] && IMAGE_MAP[cut.imageKey].endsWith('.svg');
     const isItOrder = state.butcherLang === 'it';
     const orderPhrase = isItOrder ? cut.italianOrderPhrase : cut.frenchOrderPhrase;
     const orderCardTitle = isItOrder ? strings.butcherCardTitleIt : strings.butcherCardTitleFr;
@@ -745,7 +742,7 @@
       <section class="hero-card">
         <div class="butcher-photo-frame">
           <img src="${getImageSrc(cut.imageKey)}" alt="${cut.lebaneseAr} — ${cut.englishName}" />
-          <span class="photo-tag">${isIllustrated ? strings.illustratedTag : strings.butcherPhotoTag}</span>
+          <span class="photo-tag">${strings.butcherPhotoTag}</span>
         </div>
         ${renderPhotoCredit(cut)}
         <div class="hero-body">

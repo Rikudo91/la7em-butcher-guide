@@ -89,7 +89,7 @@ print('Generated mipmap launcher icons!')
 PYEOF
 
 # 2. Copy web app assets (excluding standalone single-file html)
-cp "$WEB/index.html" "$WEB/styles.css" "$WEB/data.js" "$WEB/names.js" "$WEB/recipes.js" "$WEB/photo-credits.js" "$WEB/cow-svg.js" "$WEB/app.js" "$WEB/manifest.json" "$WEB/icon.svg" "$PROJ/assets/www/"
+cp "$WEB/index.html" "$WEB/styles.css" "$WEB/data.js" "$WEB/names.js" "$WEB/recipes.js" "$WEB/photo-credits.js" "$WEB/cow-svg.js" "$WEB/app.js" "$WEB/manifest.json" "$WEB/icon.svg" "$WEB/icon-192.png" "$PROJ/assets/www/"
 cp -r "$WEB/images" "$WEB/fonts" "$PROJ/assets/www/"
 
 # 3. Compile Android resources with aapt2

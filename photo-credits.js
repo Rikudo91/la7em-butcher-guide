@@ -137,5 +137,23 @@ const PHOTO_CREDITS = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Beef_tripe.jpg"
+  },
+  "rumsteak": {
+    "by": "Carnivore Locavore",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sirloin.jpg"
+  },
+  "awarma": {
+    "by": "Andover fist quizzes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PXL_20221223_110120575.jpg"
+  },
+  "lamb_souris": {
+    "by": "JJ Georges",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_Reuilly_mai_17_34.jpg"
   }
 };
