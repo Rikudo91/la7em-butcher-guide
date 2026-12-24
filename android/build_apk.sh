@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJ="/home/antigravity/la7em-android"
-WEB="/home/antigravity/la7em-app"
-SDK="/opt/android-sdk"
+# Usage: LA7EM_KS_PASS=... [LA7EM_KEYSTORE=/path/key.jks] [ANDROID_HOME=/path/sdk] android/build_apk.sh
+# Keep the keystore and its password out of git, and back both up:
+# without them, phones that already have the app cannot be updated.
+export PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WEB="$(dirname "$PROJ")"
+SDK="${ANDROID_HOME:-/opt/android-sdk}"
+KEYSTORE="${LA7EM_KEYSTORE:-$PROJ/la7em-release.jks}"
+: "${LA7EM_KS_PASS:?Set LA7EM_KS_PASS to the keystore password}"
+export LA7EM_KS_PASS
+if [ ! -f "$KEYSTORE" ] && [ "${LA7EM_NEW_KEY:-}" != 1 ]; then
+  echo "Keystore not found: $KEYSTORE" >&2
+  echo "Point LA7EM_KEYSTORE at the original key. LA7EM_NEW_KEY=1 makes a new one, but" >&2
+  echo "then existing installs must be uninstalled before the new APK can be installed." >&2
+  exit 1
+fi
 BT="$SDK/build-tools/35.0.0"
 PLATFORM="$SDK/platforms/android-35/android.jar"
 BUILD="$PROJ/build"
@@ -16,7 +28,7 @@ python3 - <<'PYEOF'
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-proj = '/home/antigravity/la7em-android'
+proj = os.environ['PROJ']
 # Render at 512x512 then downsample cleanly with LANCZOS for razor-sharp antialiasing
 S = 512
 img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
@@ -77,7 +89,7 @@ print('Generated mipmap launcher icons!')
 PYEOF
 
 # 2. Copy web app assets (excluding standalone single-file html)
-cp "$WEB/index.html" "$WEB/styles.css" "$WEB/data.js" "$WEB/cow-svg.js" "$WEB/app.js" "$WEB/manifest.json" "$WEB/icon.svg" "$PROJ/assets/www/"
+cp "$WEB/index.html" "$WEB/styles.css" "$WEB/data.js" "$WEB/names.js" "$WEB/recipes.js" "$WEB/photo-credits.js" "$WEB/cow-svg.js" "$WEB/app.js" "$WEB/manifest.json" "$WEB/icon.svg" "$PROJ/assets/www/"
 cp -r "$WEB/images" "$PROJ/assets/www/"
 
 # 3. Compile Android resources with aapt2
@@ -114,22 +126,21 @@ javac --release 11 \
 "$BT/zipalign" -p -f 4 "$BUILD/app-unaligned.apk" "$BUILD/app-aligned.apk"
 
 # 9. Generate signing keystore if not present and sign APK (v1 + v2 + v3)
-KEYSTORE="$PROJ/la7em-release.jks"
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -v \
     -keystore "$KEYSTORE" \
     -storetype PKCS12 \
     -alias la7em \
     -keyalg RSA -keysize 2048 -validity 9125 \
-    -storepass la7em2026 -keypass la7em2026 \
+    -storepass:env LA7EM_KS_PASS -keypass:env LA7EM_KS_PASS \
     -dname "CN=La7em Butcher Guide, OU=Kitchen, O=La7em, L=Beirut, C=LB"
 fi
 
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-key-alias la7em \
-  --ks-pass pass:la7em2026 \
-  --key-pass pass:la7em2026 \
+  --ks-pass env:LA7EM_KS_PASS \
+  --key-pass env:LA7EM_KS_PASS \
   --out "$PROJ/La7em.apk" \
   "$BUILD/app-aligned.apk"
 

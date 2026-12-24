@@ -21,3 +21,7 @@ An offline-ready visual meat-cut guide for **Android** and **iPad**, built aroun
 - **iPad (Safari)**: Open [https://rikudo91.github.io/la7em-butcher-guide/](https://rikudo91.github.io/la7em-butcher-guide/) → Share → **Add to Home Screen**.
 - **Android (APK)**: Download [`android/La7em.apk`](android/La7em.apk) (or install via Chrome → **Install app** from the live URL).
 - **Single-File Offline HTML**: [`la7em-offline.html`](la7em-offline.html) works standalone in any browser.
+
+## Photo credits
+
+The Wikimedia Commons photos in `images/` belong to their authors and are listed, with their licences (mostly CC BY-SA), in [`photo-credits.js`](photo-credits.js). They were cropped or resized.

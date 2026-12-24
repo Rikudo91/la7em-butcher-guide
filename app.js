@@ -15,32 +15,32 @@
     cut_kitef: './images/cut_kitef.jpg',
     cut_raqabeh: './images/cut_raqabeh.jpg',
     cut_mafroumeh: './images/cut_mafroumeh.jpg',
-    cut_brisket: './images/cut_brisket.svg',
-    cut_bavette: './images/cut_bavette.svg',
-    cut_oxtail: './images/cut_oxtail.svg',
-    cut_tbone: './images/cut_tbone.svg',
+    cut_brisket: './images/cut_brisket.jpg',
+    cut_bavette: './images/cut_bavette.jpg',
+    cut_oxtail: './images/cut_oxtail.jpg',
+    cut_tbone: './images/cut_tbone.jpg',
     cut_rumsteak: './images/cut_rumsteak.svg',
-    cut_picanha: './images/cut_picanha.svg',
-    cut_onglet: './images/cut_onglet.svg',
-    cut_joues: './images/cut_joues.svg',
-    cut_basses_cotes: './images/cut_basses_cotes.svg',
-    cut_marrow: './images/cut_marrow.svg',
-    cut_lamb_gigot: './images/cut_lamb_gigot.svg',
-    cut_lamb_rack: './images/cut_lamb_rack.svg',
+    cut_picanha: './images/cut_picanha.jpg',
+    cut_onglet: './images/cut_onglet.jpg',
+    cut_joues: './images/cut_joues.jpg',
+    cut_basses_cotes: './images/cut_basses_cotes.jpg',
+    cut_marrow: './images/cut_marrow.jpg',
+    cut_lamb_gigot: './images/cut_lamb_gigot.jpg',
+    cut_lamb_rack: './images/cut_lamb_rack.jpg',
     cut_lamb_souris: './images/cut_lamb_souris.svg',
-    cut_lamb_shoulder: './images/cut_lamb_shoulder.svg',
-    cut_lamb_neck: './images/cut_lamb_neck.svg',
-    cut_lamb_breast: './images/cut_lamb_breast.svg',
-    cut_lamb_saddle: './images/cut_lamb_saddle.svg',
+    cut_lamb_shoulder: './images/cut_lamb_shoulder.jpg',
+    cut_lamb_neck: './images/cut_lamb_neck.jpg',
+    cut_lamb_breast: './images/cut_lamb_breast.jpg',
+    cut_lamb_saddle: './images/cut_lamb_saddle.jpg',
     cut_awarma: './images/cut_awarma.svg',
-    cut_liyyeh: './images/cut_liyyeh.svg',
-    cut_sawda: './images/cut_sawda.svg',
-    cut_lisan: './images/cut_lisan.svg',
-    cut_nakhaat: './images/cut_nakhaat.svg',
-    cut_qulub: './images/cut_qulub.svg',
-    cut_kalawi: './images/cut_kalawi.svg',
-    cut_maqadem: './images/cut_maqadem.svg',
-    cut_kersheh: './images/cut_kersheh.svg'
+    cut_liyyeh: './images/cut_liyyeh.jpg',
+    cut_sawda: './images/cut_sawda.jpg',
+    cut_lisan: './images/cut_lisan.jpg',
+    cut_nakhaat: './images/cut_nakhaat.jpg',
+    cut_qulub: './images/cut_qulub.jpg',
+    cut_kalawi: './images/cut_kalawi.jpg',
+    cut_maqadem: './images/cut_maqadem.jpg',
+    cut_kersheh: './images/cut_kersheh.jpg'
   };
 
   function getImageSrc(key) {
@@ -122,7 +122,14 @@
       emptyTitle: 'لم نجد قطعة مطابقة لبحثك',
       emptyBtn: 'عرض كل القطع',
       dishesCount: (n) => `${n} أطباق`,
-      searchingAll: 'البحث يشمل البقر والخروف والأحشاء معاً'
+      searchingAll: 'البحث يشمل البقر والخروف والأحشاء معاً',
+      alsoCalled: 'ويُسمّى أيضاً:',
+      recipe: 'الوصفة',
+      serves: (n) => `تكفي ${n}`,
+      ingredients: 'المكوّنات',
+      steps: 'الطريقة',
+      rawTitle: 'تنبيه: لحم نيء',
+      rawText: 'اللحم والكبد النيئان قد يحملان بكتيريا وطفيليات. الطازج والمفروم في نفس اليوم أقل خطراً، لكنه ليس آمناً تماماً. لا تقدّمه نيئاً للحوامل، والأطفال الصغار، وكبار السن، ومن لديهم مناعة ضعيفة. لهؤلاء اطبخ اللحم المفروم والكبد جيداً (71°C في الوسط).'
     },
     en: {
       appTitle: 'La7em · لحّام',
@@ -195,7 +202,14 @@
       emptyTitle: 'No meat cuts match your search',
       emptyBtn: 'Show all cuts',
       dishesCount: (n) => `${n} dishes`,
-      searchingAll: 'Searching across Beef, Lamb & Offal'
+      searchingAll: 'Searching across Beef, Lamb & Offal',
+      alsoCalled: 'Also called:',
+      recipe: 'Recipe',
+      serves: (n) => `serves ${n}`,
+      ingredients: 'Ingredients',
+      steps: 'Method',
+      rawTitle: 'Caution: raw meat',
+      rawText: 'Raw meat and liver can carry bacteria and parasites. Buying fresh and grinding the same day lowers the risk but does not remove it. Do not serve it raw to pregnant women, young children, older people or anyone with a weak immune system. For them, cook ground meat and liver through (71°C in the centre).'
     }
   };
 
@@ -223,61 +237,149 @@
     return UI[state.lang];
   }
 
+  // --- Saved settings -------------------------------------------------------
+  const SETTINGS_KEY = 'la7em-settings';
+
+  function loadSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+      if (UI[saved.lang]) state.lang = saved.lang;
+      if (saved.butcherLang === 'fr' || saved.butcherLang === 'it') state.butcherLang = saved.butcherLang;
+      if (WEIGHTS.includes(saved.weight)) state.weight = saved.weight;
+    } catch (e) { /* storage unavailable: keep defaults */ }
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+        lang: state.lang, butcherLang: state.butcherLang, weight: state.weight
+      }));
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  // --- Search ---------------------------------------------------------------
   function normalizeText(str) {
     return (str || '')
       .toLowerCase()
+      .replace(/œ/g, 'oe')
+      .replace(/æ/g, 'ae')
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[أإآ]/g, 'ا')
+      .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '')
       .replace(/ة/g, 'ه')
-      .replace(/ى/g, 'ي');
+      .replace(/ى/g, 'ي')
+      .replace(/[’‘ʼ`´]/g, "'")
+      // "t-bone" is found by both "t bone" and "tbone"; same for "d'agneau"
+      .replace(/[a-z0-9]+(?:['-][a-z0-9]+)+/g, (w) => `${w.replace(/['-]/g, ' ')} ${w.replace(/['-]/g, '')}`)
+      .replace(/[^a-z0-9\u0621-\u064a]+/g, ' ')
+      .trim();
+  }
+
+  const NORMALIZED_GROUPS = SPELLING_GROUPS.map((g) => g.map(normalizeText));
+  const FRANCO_DIGITS = { 2: '', 3: '', 5: 'kh', 7: 'h', 8: 'gh', 9: 'q' };
+
+  // All spellings that should count as a match for one typed word.
+  function wordVariants(word) {
+    const variants = new Set([word]);
+    if (/[a-z]/.test(word) && /[235789]/.test(word)) {
+      variants.add(word.replace(/[235789]/g, (d) => FRANCO_DIGITS[d]));
+    }
+    NORMALIZED_GROUPS.forEach((group) => {
+      if (group.some((g) => g === word || (word.length >= 4 && g.startsWith(word)))) {
+        group.forEach((g) => variants.add(g));
+      }
+    });
+    return [...variants].filter(Boolean);
+  }
+
+  function hasWord(paddedText, word) {
+    // Very short words only match the start of a word, otherwise "de" matches everything.
+    return paddedText.includes(word.length <= 2 ? ` ${word}` : word);
+  }
+
+  const SEARCH_INDEX = new Map(MEAT_CUTS.map((cut) => {
+    const other = LEBANESE_NAMES[cut.id] || { ar: [], latin: [] };
+    const names = normalizeText([
+      cut.lebaneseAr, cut.lebanesePhonetic, ...other.ar, ...other.latin,
+      cut.frenchName, cut.frenchOrderShort, cut.italianName, cut.italianOrderShort, cut.englishName
+    ].join(' | '));
+    const rest = normalizeText([
+      cut.cowRegionAr, cut.cowRegionFr, cut.cowRegionIt, cut.cowRegionEn,
+      cut.descriptionAr, cut.descriptionEn,
+      ...cut.dishes.map((d) => `${d.nameAr} ${d.nameEn}`)
+    ].join(' | '));
+    return [cut.id, { names: ` ${names} `, all: ` ${names} ${rest} ` }];
+  }));
+
+  // 0 = no match; higher = better (exact phrase in a name beats scattered words).
+  function searchScore(cut, query) {
+    const { names, all } = SEARCH_INDEX.get(cut.id);
+    const words = query.split(' ').map(wordVariants);
+    if (!words.every((vs) => vs.some((v) => hasWord(all, v)))) return 0;
+    if (names.includes(` ${query}`)) return 4;
+    if (words.every((vs) => vs.some((v) => hasWord(names, v)))) return 3;
+    if (hasWord(all, query)) return 2;
+    return 1;
+  }
+
+  // --- Active filters: a filter only counts while its control is on screen ----
+  function isWide() { return window.innerWidth >= 900; }
+  function isSearching() { return normalizeText(state.search).length > 0; }
+
+  function activeZone() {
+    const mapVisible = isWide() ? state.desktopMode === 'cuts' : state.mobileTab === 'cow';
+    return mapVisible && !isSearching() ? state.selectedZone : null;
+  }
+
+  function activeMethod() {
+    const visible = isWide() ? state.desktopMode === 'cuts' : state.mobileTab === 'cuts';
+    return visible ? state.method : 'all';
+  }
+
+  function activeDishGroup() {
+    const visible = isWide() ? state.desktopMode === 'dishes' : state.mobileTab === 'dishes';
+    return visible ? state.selectedDishGroup : null;
   }
 
   function isCrossAnimalMode() {
-    return state.search.trim().length > 0 || state.selectedDishGroup !== null;
+    return isSearching() || activeDishGroup() !== null;
   }
 
   function getFilteredCuts() {
-    const q = normalizeText(state.search.trim());
+    const q = normalizeText(state.search);
     const crossAnimal = isCrossAnimalMode();
+    const zone = activeZone();
+    const method = activeMethod();
+    const group = POPULAR_DISHES.find((d) => d.id === activeDishGroup());
 
-    return MEAT_CUTS.filter((cut) => {
-      if (!crossAnimal && cut.animal !== state.animal) {
-        return false;
-      }
-      if (state.selectedZone) {
-        if (!cut.cowZones.includes(state.selectedZone)) {
-          return false;
-        }
-      }
-      if (state.selectedDishGroup) {
-        const grp = POPULAR_DISHES.find((d) => d.id === state.selectedDishGroup);
-        if (grp && !grp.cutIds.includes(cut.id)) return false;
-      }
-      if (state.method !== 'all' && !cut.methods.includes(state.method)) {
-        return false;
-      }
-      if (q) {
-        const haystack = normalizeText([
-          cut.lebaneseAr,
-          cut.lebanesePhonetic,
-          cut.frenchName,
-          cut.frenchOrderShort,
-          cut.italianName,
-          cut.italianOrderShort,
-          cut.englishName,
-          cut.cowRegionAr,
-          cut.cowRegionFr,
-          cut.cowRegionIt,
-          cut.cowRegionEn,
-          cut.descriptionAr,
-          cut.descriptionEn,
-          ...cut.dishes.map((d) => `${d.nameAr} ${d.nameEn}`)
-        ].join(' '));
-        return haystack.includes(q);
-      }
-      return true;
-    });
+    const cuts = MEAT_CUTS.filter((cut) =>
+      (crossAnimal || cut.animal === state.animal) &&
+      (!zone || cut.cowZones.includes(zone)) &&
+      (!group || group.cutIds.includes(cut.id)) &&
+      (method === 'all' || cut.methods.includes(method))
+    );
+    if (!q) return cuts;
+
+    return cuts
+      .map((cut) => ({ cut, score: searchScore(cut, q) }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map((r) => r.cut);
+  }
+
+  function renderRecipe(d) {
+    const r = RECIPES[d.nameEn];
+    if (!r) return '';
+    const strings = t();
+    const ar = state.lang === 'ar';
+    const list = (items) => items.map((i) => `<li>${i}</li>`).join('');
+    return `
+      <details class="recipe">
+        <summary>📖 ${strings.recipe} · ${ar ? r.timeAr : r.timeEn} · ${strings.serves(r.serves)}</summary>
+        <h4>${strings.ingredients}</h4>
+        <ul>${list(ar ? r.ingAr : r.ingEn)}</ul>
+        <h4>${strings.steps}</h4>
+        <ol>${list(ar ? r.stepsAr : r.stepsEn)}</ol>
+      </details>`;
   }
 
   function renderDots(count) {
@@ -529,6 +631,26 @@
     renderButcherModal(activeCut);
   }
 
+  function renderPhotoCredit(cut) {
+    const c = PHOTO_CREDITS[cut.id];
+    if (!c) return '';
+    // Inside the APK a link would replace the app in its own WebView, so show plain text there.
+    const link = (url, label) => (window.AndroidBridge
+      ? `${label} (${url.replace(/^https?:\/\//, '')})`
+      : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+    return `<div class="photo-credit" dir="ltr">Photo: ${c.by} · ${c.licenseUrl ? link(c.licenseUrl, c.license) : c.license} · ${link(c.page, 'Wikimedia Commons')} · cropped/resized</div>`;
+  }
+
+  function renderOtherNames(cut) {
+    const other = LEBANESE_NAMES[cut.id];
+    if (!other) return '';
+    return `
+      <div class="other-names">
+        <strong>${t().alsoCalled}</strong>
+        <bdi>${other.ar.join('، ')}</bdi> · <bdi dir="ltr">${other.latin.join(', ')}</bdi>
+      </div>`;
+  }
+
   function renderDetailPane(cut) {
     const strings = t();
     const pane = $('detail-pane');
@@ -582,10 +704,18 @@
           </div>
         </div>
 
+        ${renderOtherNames(cut)}
+
         <div class="leb-note">
           <strong>🇱🇧 </strong>${state.lang === 'ar' ? cut.lebaneseNoteAr : cut.lebaneseNoteEn}
         </div>
       </section>
+
+      ${cut.methods.includes('raw') ? `
+      <section class="raw-warning" role="note">
+        <div class="raw-warning-title">⚠️ ${strings.rawTitle}</div>
+        <p>${strings.rawText}</p>
+      </section>` : ''}
 
       <!-- 2. HOW IT LOOKS AT THE BUTCHER -->
       <section class="butcher-photo-card">
@@ -595,6 +725,7 @@
             <span class="photo-tag">${isIllustrated ? strings.illustratedTag : strings.butcherPhotoTag}</span>
           </div>
         </div>
+        ${renderPhotoCredit(cut)}
         <div class="butcher-look-box">
           <div class="butcher-look-label">👀 ${strings.butcherLookLabel}</div>
           <p class="butcher-look-text">${state.lang === 'ar' ? cut.butcherLookAr : cut.butcherLookEn}</p>
@@ -677,6 +808,7 @@
                 ${d.italian ? `<span class="dish-tag dish-tag--it">🇮🇹 ${strings.italianBadge}</span>` : ''}
                 ${!d.italian ? `<span class="dish-tag">${state.lang === 'ar' ? d.tagAr : d.tagEn}</span>` : ''}
               </div>
+              ${renderRecipe(d)}
             </div>
           `).join('')}
         </div>
@@ -695,6 +827,7 @@
     $('detail-content').querySelectorAll('.butcher-lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.butcherLang = btn.dataset.blang;
+        saveSettings();
         renderDetailPane(cut);
         renderButcherModal(cut);
       });
@@ -710,6 +843,7 @@
     $('detail-content').querySelectorAll('.weight-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         state.weight = chip.dataset.weight;
+        saveSettings();
         renderDetailPane(cut);
         renderButcherModal(cut);
       });
@@ -749,13 +883,15 @@
   }
 
   function init() {
-    $('btn-lang-ar').addEventListener('click', () => { state.lang = 'ar'; renderAll(); });
-    $('btn-lang-en').addEventListener('click', () => { state.lang = 'en'; renderAll(); });
+    loadSettings();
+    $('btn-lang-ar').addEventListener('click', () => { state.lang = 'ar'; saveSettings(); renderAll(); });
+    $('btn-lang-en').addEventListener('click', () => { state.lang = 'en'; saveSettings(); renderAll(); });
 
     $('search-input').addEventListener('input', (e) => {
       state.search = e.target.value;
       if (state.search.trim().length > 0 && window.innerWidth < 900 && state.mobileTab === 'dishes') {
         state.mobileTab = 'cuts';
+        state.selectedDishGroup = null;
       }
       renderAll();
     });
@@ -822,8 +958,9 @@
         renderAll();
         return 'handled';
       }
-      if (state.search.trim().length > 0 || state.selectedZone || state.selectedDishGroup) {
+      if (state.search.length > 0 || activeZone() || activeDishGroup() || activeMethod() !== 'all') {
         state.search = '';
+        state.method = 'all';
         state.selectedZone = null;
         state.selectedDishGroup = null;
         renderAll();

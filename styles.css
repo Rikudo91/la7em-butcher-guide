@@ -1522,3 +1522,24 @@ button, input {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== RAW MEAT WARNING, OTHER NAMES, RECIPES ==================== */
+.raw-warning {
+  background: #FDECEA;
+  border: 2px solid #B3261E;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  color: #5F1410;
+}
+.raw-warning-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+.raw-warning p { margin: 0; font-size: 14px; line-height: 1.6; }
+
+.other-names { font-size: 14px; line-height: 1.7; }
+
+.dish-item { flex-wrap: wrap; }
+.recipe { flex: 1 0 100%; font-size: 14px; line-height: 1.6; }
+.recipe summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.recipe h4 { margin: 8px 0 2px; font-size: 14px; }
+.recipe ul, .recipe ol { margin: 0; padding-inline-start: 22px; }
+
+.photo-credit { padding: 6px 14px 0; font-size: 12px; color: var(--ink-secondary); overflow-wrap: anywhere; }
